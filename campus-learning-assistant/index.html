@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="何少武 · 基于大语言模型的校园学习助手设计与实现 —— 课程设计报告动态展示与交互原型">
+  <meta property="og:title" content="基于大语言模型的校园学习助手设计与实现 | 何少武">
+  <meta property="og:description" content="陇东学院 数学与信息工程学院 · 26级人工智能二班 · 课程设计报告动态网站与交互演示">
+  <title>校园学习助手 · 课程设计动态网站 | 何少武</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='32' r='4' fill='%232dd4bf'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" data-nav="home" aria-label="返回首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="currentColor"/><path d="M10 12h16M10 18h11M10 24h13" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="26" cy="18" r="2.6" fill="#2dd4bf"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>校园学习助手</strong>
+          <small>课程设计 · 何少武</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="主导航">
+        <a href="#home" data-nav="home">首页</a>
+        <a href="#demo" data-nav="demo">交互演示</a>
+        <a href="#report" data-nav="report">报告全文</a>
+        <a href="#architecture" data-nav="architecture">系统设计</a>
+        <a href="#testing" data-nav="testing">测试看板</a>
+        <a href="#ai" data-nav="ai">AI 协作</a>
+        <a href="#rubric" data-nav="rubric">考核自查</a>
+        <a href="#refs" data-nav="refs">参考文献</a>
+        <a href="#about" data-nav="about">资料与声明</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" title="切换明暗主题" aria-label="切换明暗主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" title="展开菜单" aria-label="展开菜单" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="view-root" class="view-root" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>基于大语言模型的校园学习助手设计与实现</strong>
+        <p>何少武 · 26级人工智能二班 · 学号 2026741206 · 陇东学院 数学与信息工程学院</p>
+      </div>
+      <div class="footer-meta">
+        <span>任课老师：陈杰虎</span>
+        <span>报告日期：2026年12月29日</span>
+        <span class="footer-note">动态交互演示基于报告内容在浏览器本地运行 · 不含真实模型 API</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="rubric-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

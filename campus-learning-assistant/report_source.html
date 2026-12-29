@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>基于大语言模型的校园学习助手设计与实现 · 课程设计报告</title>
+<style>
+:root {
+  --fs-body: 12pt;
+  --fs-cover-title: 24pt;
+  --fw-bold: bold;
+  --body-color: #000000;
+}
+@page { size: A4; margin: 2.5cm 2.6cm 2.4cm 2.6cm; @bottom-center { content: counter(page); } }
+@page cover { size: A4; margin: 2.5cm 2.6cm 2.4cm 2.6cm; @bottom-center { content: none; } }
+section[role="cover"] { page: cover; }
+body { font-family: "宋体", SimSun, serif; font-size: var(--fs-body); color: var(--body-color); line-height: 1.6; }
+p { margin: 0 0 6pt; }
+h1 { font-family: "黑体", SimHei, sans-serif; font-size: 16pt; font-weight: var(--fw-bold); margin: 16pt 0 8pt; page-break-after: avoid; }
+h2 { font-family: "黑体", SimHei, sans-serif; font-size: 14pt; font-weight: var(--fw-bold); margin: 12pt 0 6pt; page-break-after: avoid; }
+h3 { font-family: "黑体", SimHei, sans-serif; font-size: 12pt; font-weight: var(--fw-bold); margin: 10pt 0 4pt; page-break-after: avoid; }
+table { page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+.cover-kicker { font-family: "黑体", SimHei, sans-serif; font-size: 14pt; text-align: center; margin-top: 70pt; margin-bottom: 26pt; }
+.cover-title { font-family: "黑体", SimHei, sans-serif; font-size: var(--fs-cover-title); font-weight: var(--fw-bold); text-align: center; line-height: 1.5; margin: 0 0 24pt; }
+.cover-sub { text-align: center; font-size: 13pt; margin-bottom: 60pt; }
+.cover-info { width: 78%; margin-left: auto; margin-right: auto; border-collapse: collapse; font-size: 12pt; }
+.cover-info td { padding: 7pt 10pt; border-bottom: 0.5pt solid #999; }
+.cover-note { text-align: center; font-size: 10pt; color: #555; margin-top: 48pt; }
+.manual-toc { page-break-after: always; }
+.toc-title { font-family: "黑体", SimHei, sans-serif; font-size: 16pt; font-weight: var(--fw-bold); text-align: center; margin: 0 0 14pt; }
+.manual-toc p { font-size: 11pt; margin: 4pt 0 4pt 12pt; }
+</style>
+</head>
+<body>
+<section role="cover">
+  <p class="cover-kicker">《人工智能导论》课程设计报告</p>
+  <p class="cover-title">基于大语言模型的校园学习助手设计与实现</p>
+  <p class="cover-sub">课程设计报告</p>
+  <table class="cover-info">
+    <tr><td>学　　院：</td><td>数学与信息工程学院</td></tr>
+    <tr><td>班　　级：</td><td>26级人工智能二班</td></tr>
+    <tr><td>姓　　名：</td><td>何少武</td></tr>
+    <tr><td>学　　号：</td><td>2026741206</td></tr>
+    <tr><td>任课老师：</td><td>陈杰虎</td></tr>
+    <tr><td>日　　期：</td><td>2026年12月29日</td></tr>
+  </table>
+  <p class="cover-note">本稿为课程设计初稿，个人资料、实际测试数据及 AI 协作记录请据实补充<br>本报告已依据《人工智能导论》考核任务说明书及评分标准补齐，正式提交前请据实核对【待填】项并按课程设计模板套版。</p>
+</section>
+<section role="body" data-page-restart="1">
+
+<div class="manual-toc">
+  <p class="toc-title">目  录</p>
+  <p>摘要与关键词 / Abstract</p>
+  <p>1  引言</p>
+  <p>2  相关技术介绍</p>
+  <p>3  需求分析</p>
+  <p>4  系统设计与实现</p>
+  <p>5  AI辅助开发过程记录</p>
+  <p>6  功能测试与效果评估</p>
+  <p>7  问题、挑战与优化</p>
+  <p>8  总结与展望</p>
+  <p>参考文献（References）</p>
+  <p>AI工具使用声明</p>
+  <p>附录A  关键提示词清单与对话记录节选</p>
+  <p>附录B  核心代码、配置与运行说明</p>
+  <p>附录C  系统演示材料与考核标准自查</p>
+</div>
+
+<h1>摘  要</h1>
+<p style="text-indent:2em;margin:0 0 6pt;">目的：针对大学生在课程资料检索、知识理解与学习计划制定中存在的入口分散、反馈不及时等问题，设计并实现一个基于大语言模型的校园学习助手。方法：采用大语言模型、检索增强生成与提示词工程技术，构建包含文档处理、知识检索、对话问答和学习计划模块的原型系统，并通过 AI 辅助完成需求分析、代码生成与调试。结果：形成可运行的 Web 原型，完成知识库导入、引用溯源、多轮问答和学习计划生成等核心功能，并设计功能与用户体验测试方案。结论：该系统能够为个性化学习支持提供可行路径，但仍存在回答准确性依赖检索质量、长文档处理效率有限等不足，后续将通过重排序、缓存与人工评测持续优化。</p>
+<p style="margin:6pt 0 14pt;"><b>关键词：</b>人工智能；大语言模型；检索增强生成；提示词工程；个性化学习</p>
+<h1>Abstract</h1>
+<p style="text-indent:2em;margin:0 0 6pt;">Objective — To design a campus learning assistant that answers course questions with traceable sources and supports personalized study planning.</p>
+<p style="text-indent:2em;margin:0 0 6pt;">Method — The proposed system combines large language models, retrieval-augmented generation, vector retrieval, and prompt engineering. Course materials are parsed, chunked, indexed, and retrieved to provide grounded context for generated answers. AI tools assist requirement analysis, code drafting, and debugging, while humans review correctness, security, and integration.</p>
+<p style="text-indent:2em;margin:0 0 6pt;">Result — A web prototype is planned with course knowledge base management, multi-turn question answering, citation display, study plan generation, and conversation history. A test framework covering functional behavior, retrieval quality, response time, and user experience has been developed; actual results remain to be measured.</p>
+<p style="text-indent:2em;margin:0 0 6pt;">Conclusion — The design offers a feasible approach to personalized learning support, but answer reliability depends on document quality, retrieval performance, and model compliance. Future work will focus on reranking, refusal mechanisms, automated evaluation, and teacher-supervised classroom trials.</p>
+<p style="margin:6pt 0 14pt;"><b>Key words:</b> artificial intelligence; large language model; retrieval-augmented generation; prompt engineering; personalized learning</p>
+<h1>1  引  言</h1>
+<h2>1.1  研究背景与意义</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">随着生成式人工智能技术的发展，大语言模型已逐步应用于知识问答、文本摘要和学习辅助等场景。对大学生而言，课程课件、阅读材料和实验指导书数量多、更新快，传统关键词检索难以直接回答“这个概念与前一章有什么关系”“请根据我的薄弱点安排一周复习”等综合性问题。因此，构建面向校园学习场景的智能助手，对于降低资料整理成本、提升学习反馈的及时性具有现实意义。</p>
+<h2>1.2  国内外研究现状</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">国外方面，检索增强生成、智能辅导系统和学习分析技术已较多应用于高等教育场景，相关研究关注回答质量、学习者建模与教学反馈。国内方面，大模型知识库问答、智能助教和编程辅助工具发展迅速，但在课程资料权限管理、答案引用溯源以及面向具体课程的教学适切性方面仍需完善。现有方法的主要问题包括：通用模型缺乏课程上下文，容易产生无依据回答；单次提示词难以稳定支持多轮学习需求；系统效果评估若只关注回答流畅度，难以反映真实学习收益。</p>
+<h2>1.3  研究内容与目标</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">本课题面向在校大学生，围绕“课程资料可信问答”和“个性化学习支持”两条主线开展设计。系统以学生上传或教师提供的课程资料为知识来源，通过文档解析、文本分块、向量检索和大模型生成完成问答；同时依据学习目标生成复习计划。课题目标包括：掌握自然语言处理与大模型应用的基本流程，理解检索增强生成的适用边界，形成需求、设计、实现、测试和反思完整的工程实践记录。</p>
+<h2>1.4  选题与应用场景落地分析</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">本课题定位于“AI + 校园学习”这一真实应用场景，目标用户为需要整理课程资料、复习备考和开展自主学习的在校本科生。场景痛点具体表现为：课程课件、阅读材料与实验指导书分散在不同平台，关键词检索难以回答跨章节的综合问题；学生复习计划多依靠人工安排，缺少依据薄弱点的动态调整；通用大模型直接作答缺乏课程上下文，答案无法追溯到原始资料。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">围绕上述痛点，本设计将“课程资料可信问答”与“个性化学习支持”两条主线落实到可运行的 Web 原型：以学生上传或教师提供的课程资料为知识来源，通过文档解析、文本分块、语义检索与提示词约束生成带编号引用的回答；同时依据学习目标、期限和薄弱知识点生成结构化每日任务。该选题与《人工智能导论》考核任务中“借助 AI 工具围绕具体应用场景开发网站”的要求一致，场景边界清晰、功能可演示、效果可评估。</p>
+<h1>2  相关技术介绍</h1>
+<h2>2.1  大语言模型基本原理</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">大语言模型通过大规模文本预训练学习语言模式，并能够根据上下文完成续写、摘要、问答和指令跟随等任务。其优势是语言理解能力强、开发门槛较低，适合快速构建自然语言交互原型；局限在于可能产生事实性错误，对最新信息和私有课程资料缺乏可靠掌握，且输出具有不确定性。因此，本系统不直接将通用模型作为唯一知识来源，而是将其作为理解问题、组织语言和生成解释的组件。</p>
+<h2>2.2  检索增强生成与文本向量</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">检索增强生成（RAG）的基本流程是：先将文档切分为文本块并转换为向量，用户提问时检索语义相近的文本块，再将问题和检索结果一并提交给模型生成回答。该方法能够为回答提供可追溯的课程上下文，降低完全依赖模型记忆造成的偏差。文本向量检索通常采用余弦相似度等度量方式，其效果受分块策略、向量模型和语料质量影响。本课题选择该技术，主要是因为校园学习问答强调依据明确、资料可更新，且无需为每门课程重新训练模型。</p>
+<h2>2.3  提示词工程与人机协同</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">提示词是用户或开发者向模型传达任务、约束和输出要求的自然语言指令。本系统通过角色设定、回答规则、引用格式和拒答条件约束模型行为，要求其在资料不足时明确说明，避免编造。AI 辅助开发则强调人机分工：AI 负责生成方案、代码草案和测试用例，开发者负责需求判断、事实核验、安全审查与最终修改。二者结合能够提高开发效率，但不能替代开发者的责任判断。</p>
+<h2>2.4  动态网站与 GitHub Pages 托管</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">本课程的网站交付需在 GitHub 个人仓库中公开可访问，而 GitHub Pages 仅提供静态资源托管，不支持常驻后端服务或长期保存 API 密钥。因此本设计将网站实现为纯前端动态交互应用：以原生 HTML、CSS、JavaScript 承载多视图交互、本地检索排序、状态持久化（localStorage）与文件导入导出，所有资源使用相对路径，配合 .github/workflows/deploy.yml 实现 push 后自动部署。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">该方式在无需部署服务器的前提下满足“动态网站”要求——页面内容随用户提问、知识库导入、计划参数与测试状态实时变化；同时明确区分“可演示的前端原型”与报告 4.3 所述的 FastAPI + SQLite + 向量库目标后端方案，避免混淆课程设计的展示层与完整实现层。</p>
+<h1>3  需求分析</h1>
+<h2>3.1  目标用户与使用场景</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">目标用户为需要整理课程资料、复习备考和开展自主学习的本科生。典型场景包括：学生上传某门课程的课件后询问概念定义；针对某一章节要求生成例题解析或复习提纲；根据考试时间与薄弱知识点生成一周学习计划；查看回答引用了哪些原始资料，以判断内容是否可信。系统应支持教师或学生管理员维护课程知识库，普通学生仅访问自己有权限的资料。</p>
+<h2>3.2  功能需求</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">核心功能包括：（1）用户注册、登录与权限管理；（2）课程资料上传、解析、分块与索引状态查看；（3）基于课程知识库的多轮问答，回答中显示引用来源；（4）学习计划生成，支持目标、时间和每日任务设置；（5）对话历史保存与导出。扩展功能包括资料摘要、知识点测验生成、回答反馈和热门问题统计。扩展功能不作为初版必达目标，应在核心流程稳定后逐步实现。</p>
+<h2>3.3  非功能需求</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">非功能需求主要包括：一是易用性，上传、提问和查看引用的操作路径应清晰，首次使用有明确引导；二是可靠性，模型服务超时、检索为空或文档解析失败时应给出可理解的提示；三是安全性，上传文件需进行类型与大小校验，用户数据按权限隔离，不在日志中记录敏感内容；四是性能，常规知识库问答应设置合理超时，长文档采用异步处理；五是可维护性，提示词、模型参数和检索策略应集中配置，便于迭代评测。</p>
+<h2>3.4  需求边界与演示范围</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">考虑课程周期与 GitHub Pages 静态托管约束，本轮将需求划分为「前端原型已实现」与「目标系统需后端支持」两类：课程资料导入与文本分块、基于本地检索的编号引用问答、低相似度拒答、学习计划生成与导出、对话历史本地保存与导出、测试状态看板均已在网站中实现；用户注册登录与权限隔离、PDF/OCR 解析、异步任务队列、真实大模型与向量数据库调用属于目标后端范围，在测试与评估中如实标注为待后端实测，不以演示结果替代。</p>
+<h1>4  系统设计与实现</h1>
+<h2>4.1  总体架构</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">系统采用前后端分离的分层架构。表现层提供资料管理、问答交互、学习计划和历史记录页面；应用层负责用户认证、文件处理、会话管理、检索编排和计划生成；数据层存储结构化业务数据、原始文件与向量索引；模型层通过统一接口调用大语言模型和文本向量模型。核心数据流为：资料上传后完成解析与分块，生成向量并写入索引；用户提问后系统改写问题、检索课程文本块，组织提示词调用模型，最后保存回答及引用关系。</p>
+<h2>4.2  功能模块划分</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">系统划分为用户与权限、知识库管理、检索与问答、学习计划、反馈与评测五个模块。用户与权限模块决定数据访问范围；知识库管理模块负责文档生命周期；检索与问答模块是核心，串联向量检索、重排和生成；学习计划模块将对话中提取的目标转换为结构化任务；反馈与评测模块记录用户评价、响应时间和失败类型，为后续优化提供依据。模块之间通过明确的服务接口交互，避免将模型调用逻辑直接写入页面代码。</p>
+<h2>4.3  开发环境与技术选型</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">后端拟使用 Python 与 FastAPI 构建 REST 接口，前端使用 HTML、CSS 和 JavaScript 实现轻量交互界面；数据库采用 SQLite 完成原型验证，后续可迁移至 PostgreSQL；向量检索使用本地向量库或数据库扩展实现。开发环境使用 Git 进行版本管理，AI 编程助手辅助生成接口、页面和测试代码。选择上述技术主要考虑课程设计周期有限、原型部署门槛低以及便于展示各模块协作关系。实际使用的库版本、模型名称和运行环境应在最终成稿中据实列出。</p>
+<h2>4.4  核心实现过程</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">知识库处理时，系统首先校验文件类型和大小，再提取文本、按章节与段落边界分块，并为每个文本块保存文档名、页码或章节位置等元数据。问答流程中，系统先判断问题是否属于当前课程范围，再检索相关文本块；若相似度低于阈值，则提示资料不足。生成阶段要求模型仅依据检索内容作答，使用编号标注引用，并在资料冲突时说明差异。核心提示词可设计为：“你是课程学习助手。请仅依据给定资料回答问题；资料不足时明确说明；回答包含结论、解释和引用编号，不得编造来源。”该提示词仍需通过真实样例迭代验证。</p>
+<h2>4.5  AI 辅助开发与人工整合</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">开发过程中，AI 工具主要用于生成需求清单、接口草案、前端页面和异常处理代码。开发者首先用自然语言描述数据结构和约束，再检查 AI 输出是否符合权限设计、是否存在硬编码密钥和潜在注入风险。对于检索与提示词部分，通过固定测试问题比较不同方案的回答依据和拒答表现；对于代码部分，运行单元测试并人工检查边界条件。AI 输出仅作为候选实现，合并入主分支前必须完成审查与测试。</p>
+<h2>4.4.1  核心提示词与约束落地</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">报告 4.4 设计的核心提示词为：“你是课程学习助手。请仅依据给定资料回答问题；资料不足时明确说明；回答包含结论、解释和引用编号，不得编造来源。”。该提示词包含角色设定、依据限定、拒答条件、引用格式与禁止编造五项约束。在本轮前端演示中，这五项约束被分别落实为：仅从当前知识库文本块检索、相似度低于 0.135 时返回拒答文案、回答按相关度输出 [1][2][3] 编号引用并附来源章节与相似度、文本块元数据保留章节位置、演示界面明确标注本地抽取式回答而非真实大模型生成。</p>
+<h2>4.4.2  核心代码片段与配置项</h2>
+<h3>核心检索与拒答逻辑（app.js 节选）</h3>
+<table style="width:100%%;border-collapse:collapse;"><tr><td style="border:0.5pt solid #bbb;background:#f5f6f8;padding:7pt;font-family:Consolas,monospace;font-size:9pt;">const score = cos * 0.7 + coverage * 0.3;   // 余弦相似度 + 词元覆盖率<br>const hits = retrieval(expanded, 3).sort((a, b) =&gt; b.score - a.score);<br>const THRESHOLD = 0.135;<br>if (!hits[0] || hits[0].score &lt; THRESHOLD) {<br>  // 依据报告 4.4：资料不足时明确说明，不编造来源<br>  return { refused: true, citations: [], content: &quot;资料不足，按约束拒绝编造答案&quot; };<br>}<br>const citations = hits.map((h, i) =&gt; ({ num: i + 1, source: h.chunk.source, score: h.score }));</td></tr></table>
+<h3>文本分块与元数据（app.js 节选）</h3>
+<table style="width:100%%;border-collapse:collapse;"><tr><td style="border:0.5pt solid #bbb;background:#f5f6f8;padding:7pt;font-family:Consolas,monospace;font-size:9pt;">chunks.push({<br>  id: &quot;def-&quot; + chunks.length,<br>  doc: &quot;课程设计报告&quot;,<br>  source: &quot;第&quot; + ch.num + &quot;章 &quot; + ch.title + &quot; · &quot; + sec.id + &quot; &quot; + sec.title,<br>  text: buf.trim()      // 按章节与段落边界切分，单块约 190 字<br>});</td></tr></table>
+<h3>GitHub Pages 自动部署（.github/workflows/deploy.yml）</h3>
+<table style="width:100%%;border-collapse:collapse;"><tr><td style="border:0.5pt solid #bbb;background:#f5f6f8;padding:7pt;font-family:Consolas,monospace;font-size:9pt;">on:<br>  push:<br>    branches: [main]<br>permissions:<br>  contents: read<br>  pages: write<br>  id-token: write<br>jobs:<br>  deploy:<br>    environment: { name: github-pages }<br>    steps:<br>      - uses: actions/checkout@v4<br>      - uses: actions/upload-pages-artifact@v3<br>        with: { path: . }<br>      - uses: actions/deploy-pages@v4</td></tr></table>
+<h2>4.5  AI 辅助开发与人工整合</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">开发过程中，AI 工具主要用于生成需求清单、接口草案、前端页面和异常处理代码。开发者首先用自然语言描述数据结构和约束，再检查 AI 输出是否符合权限设计、是否存在硬编码密钥和潜在注入风险。对于检索与提示词部分，通过固定测试问题比较不同方案的回答依据和拒答表现；对于代码部分，运行单元测试并人工检查边界条件。AI 输出仅作为候选实现，合并入主分支前必须完成审查与测试。</p>
+<h2>4.6  运行方式与部署说明</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">本地运行：直接双击 index.html 打开，或在项目目录执行 python -m http.server 8000 后访问 http://localhost:8000。部署到 GitHub：将完整源代码、README.md、PROMPTS.md 与 screenshots/ 推送至个人仓库 main 分支，在 Settings → Pages 中选择 GitHub Actions，工作流自动发布至 https://&lt;用户名&gt;.github.io/&lt;仓库名&gt;/。项目不含任何密钥与第三方 CDN 依赖，评阅期间可稳定访问。</p>
+<p style="text-align:center;text-indent:0;margin:10pt 0 3pt;"><img src="C:/Users/ASUS/WorkBuddy/2026-12-29-18-03-37/campus-learning-assistant/screenshots/01-home.png" alt="图1  网站首页与报告基本信息、摘要展示（300dpi，网站首页呈现作者信息、摘要与考核自查入口）" width="470"></p><p style="text-align:center;text-indent:0;font-size:10.5pt;color:#444;margin:0 0 10pt;">图1  网站首页与报告基本信息、摘要展示（300dpi，网站首页呈现作者信息、摘要与考核自查入口）</p>
+<p style="text-align:center;text-indent:0;margin:10pt 0 3pt;"><img src="C:/Users/ASUS/WorkBuddy/2026-12-29-18-03-37/campus-learning-assistant/screenshots/02-rag-qa.png" alt="图2  RAG 多轮问答与编号引用、流程可视化（300dpi，展示编号引用与 RAG 五步流程可视化）" width="470"></p><p style="text-align:center;text-indent:0;font-size:10.5pt;color:#444;margin:0 0 10pt;">图2  RAG 多轮问答与编号引用、流程可视化（300dpi，展示编号引用与 RAG 五步流程可视化）</p>
+<h1>5  AI辅助开发过程记录</h1>
+<p style="text-indent:2em;margin:0 0 6pt;">本章记录人机协作的主要阶段。表1为记录框架，正式提交时应替换为本人真实使用的工具、提示词和修改过程；不得将示例表述为已经发生的实验事实。关键提示词的完整内容可放入附录。</p>
+<h2>5.1  协作工具、用途与辅助范围</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">本轮网站与配套材料开发实际使用的 AI 工具为 WorkBuddy（内置对话式 AI 助手），使用日期为 2026 年 12 月 29 日。辅助范围包括：依据课程设计报告提取结构化信息、生成动态网站前端源码与 GitHub Pages 配置、设计自动化验证方案、改造三线表与生成 300dpi 运行截图、撰写 README 与关键提示词清单。选题方向、需求边界、引用与事实核验、测试口径确认、学术诚信审查及全部待填项由学生本人负责。若报告初稿阶段另使用 DeepSeek、通义千问、豆包或 Copilot 等工具，须据实补充名称、版本/访问日期与用途，不得将未实际使用的工具写入声明。</p>
+<h2>5.2  需求描述、提示词设计与多轮迭代全过程</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">依据考核重点“详细记录需求如何用自然语言描述、关键提示词如何设计与调整、AI 生成结果如何评估与筛选、如何通过多轮迭代优化、人工做了哪些判断与修改”，下表按六个阶段如实记录本轮人机协作过程；表 1 同时保留原报告初稿的示例框架以便对照初稿到成稿的演进。</p>
+<p style="text-align:center;font-size:10.5pt;font-weight:bold;margin:10pt 0 4pt;">表1  AI辅助开发全过程记录（2026-12-29，WorkBuddy 真实协作）</p>
+<table class="three-line" style="border-top:1.5pt solid #000;border-bottom:1.5pt solid #000;border-collapse:collapse;width:100%%;font-size:10pt;">
+<thead><tr><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">阶段</th><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">自然语言需求 / 关键提示词（摘要）</th><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">AI 输出要点</th><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">评估、筛选与人工判断</th></tr></thead><tbody><tr><td style="padding:5pt 6pt;vertical-align:top;">① 需求自然语言描述</td><td style="padding:5pt 6pt;vertical-align:top;">帮我按照《何少武(3).docx》上的信息生成一个网站，且可以在 GitHub 上打开，而且必须要求为动态网站。</td><td style="padding:5pt 6pt;vertical-align:top;">将报告结构化为 8 章正文、2 张表格、10 篇参考文献、作者信息及待填项；设计 8 个视图的单页动态站点，包含 RAG 问答、知识库、学习计划、历史记录、测试看板等交互模块，并配置 .gi…</td><td style="padding:5pt 6pt;vertical-align:top;">采纳「纯前端 + 相对路径 + 无外部依赖」的部署方案，满足 GitHub Pages 与本地双击打开；但初版表格采用全边框，不满足说明书「三线表」要求，且 A；人工：用户明确限定「按照文档信息」「GitHub 可打开」「必须动态」三条边界；由用户决定是否接受纯浏览器本地检索替代真实大模型 API，以及哪些</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">② 技术选型与架构设计</td><td style="padding:5pt 6pt;vertical-align:top;">依据报告第 4 章分层架构与 GitHub Pages 只能托管静态资源的前提，设计无需后端即可运行的动态交互原型，并说明与报告所述 FastAPI + SQLite + 向量库方案的对应关系。</td><td style="padding:5pt 6pt;vertical-align:top;">生成表现层（8 个视图）、应用层（本地检索编排、分块、计划生成、状态持久化）、数据层（报告文本块 + localStorage）、模型层（本地 TF-IDF 检索模拟，附真实大模型接入说明）…</td><td style="padding:5pt 6pt;vertical-align:top;">方案满足「动态网站」与「可在 GitHub 打开」，但因无真实 LLM 接口，只能做抽取式回答；因此在页面显著位置标注「本地检索演示 · 非真实模型 API」，；人工：确认不将演示检索得分冒充真实模型准确率；判断 GitHub Pages 静态托管与报告拟采用的前后端分离架构属于「展示原型」与「目标系统」两</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">③ 代码生成与分块实现</td><td style="padding:5pt 6pt;vertical-align:top;">把报告全文拆分为带章节来源元数据的文本块，实现中文二元组分词、TF-IDF 余弦相似度检索、相似度阈值拒答与编号引用，全部使用原生 HTML/CSS/JavaScript。</td><td style="padding:5pt 6pt;vertical-align:top;">生成 data.js（报告结构化原文）、app.js（tokenize / retrieval / generateAnswer / chunkText / 各视图渲染）、styles.cs…</td><td style="padding:5pt 6pt;vertical-align:top;">通过 node --check 语法检查；对 6 个报告相关问题与 1 个课程外问题做检索验证，确认有据回答与拒答行为符合预期。；人工：人工核对引用来源与报告原文一致性；确认回答为「本地抽取式整理」而非模型生成，不夸大系统能力；保留【待填】项不编造。</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">④ 提示词设计与迭代</td><td style="padding:5pt 6pt;vertical-align:top;">核心提示词按报告 4.4 设计为：「你是课程学习助手。请仅依据给定资料回答问题；资料不足时明确说明；回答包含结论、解释和引用编号，不得编造来源。」并把该约束落实到前端检索逻辑。</td><td style="padding:5pt 6pt;vertical-align:top;">在 generateAnswer 中实现阈值判断（&lt;0.135 返回拒答文案）、引用列表（来源章节 + 相似度）、引用角标点击定位；在页面展示 5 步 RAG 流程状态。</td><td style="padding:5pt 6pt;vertical-align:top;">实际验证 7 个问题：6 个返回 3 条引用，1 个课程外问题正确拒答；受限于无真实大模型，提示词本身未在 LLM 上执行，仅以其约束规则驱动本地演示。；人工：判断不能把前端抽取式演示写成「提示词在 DeepSeek 上的实测效果」；要求报告正文保留提示词版本差异与人工核验环节的说明。</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">⑤ 多轮迭代与测试调试</td><td style="padding:5pt 6pt;vertical-align:top;">验证 8 个视图渲染无异常、6 个报告相关问题返回引用、课程外问题触发拒答；随后按评分标准补齐三线表、300dpi 截图、AI 协作记录与考核自查。</td><td style="padding:5pt 6pt;vertical-align:top;">第一轮：DOM 桩测试 8 个视图全部正常渲染；RAG 测试 6 题命中 3 条引用、1 题拒答。第二轮：CSS 表格改为三线表，新增考核自查视图与真实截图展示。</td><td style="padding:5pt 6pt;vertical-align:top;">自动化结果可复现，但仅是「功能与检索演示验证」，不等同于真实用户测试、真实模型响应时间与准确率；表2 T01–T08 中的注册登录、PDF 上传、权限隔离等需后；人工：人工确认每项测试结论的口径与证据来源，禁止在报告中预设准确率、响应时间或用户满意度；要求正式提交前由本人完成真实环境实测。</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">⑥ 规范核对与人工整合</td><td style="padding:5pt 6pt;vertical-align:top;">对照《人工智能导论》考核任务说明书及评分标准（7 维度 100 分、正文≥4000字、三线表、300dpi 图片、≥10 篇文献、AI 使用声明与提示词记录、GitHub 仓库 README），生成符合要求的完整交付物。</td><td style="padding:5pt 6pt;vertical-align:top;">生成考核达标版网站、GitHub 仓库 README 与 PROMPTS.md、以「2026741206_何少武_基于大语言模型的校园学习助手设计与实现.docx」命名的完整报告（含三线表、…</td><td style="padding:5pt 6pt;vertical-align:top;">核对正文≥4000字、表格三线表、图片分辨率、10 篇参考文献与 AI 声明；但《〈人工智能导论〉课程设计模板》原件未提供，字体字号与页边距按学术常规排版，最终；人工：由学生本人核验并据实补充：报告初稿中更早使用的其他 AI 工具名称与版本、真实测试环境数据、课程设计模板格式、仓库公开链接；对 AI 生成内</td></tr></tbody></table>
+<h3>① 需求自然语言描述</h3>
+<p style="text-indent:2em;margin:0 0 6pt;">自然语言需求与提示词：帮我按照《何少武(3).docx》上的信息生成一个网站，且可以在 GitHub 上打开，而且必须要求为动态网站。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">需求描述与设计约束：用户用自然语言给出三项硬约束：①信息来源为指定课程设计报告；②可在 GitHub 上打开（推断为 GitHub Pages 静态托管）；③必须是动态网站（交互与状态动态变化，而非纯静态展示页）。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">AI 输出要点：将报告结构化为 8 章正文、2 张表格、10 篇参考文献、作者信息及待填项；设计 8 个视图的单页动态站点，包含 RAG 问答、知识库、学习计划、历史记录、测试看板等交互模块，并配置 .github/workflows/deploy.yml。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">评估与筛选：采纳「纯前端 + 相对路径 + 无外部依赖」的部署方案，满足 GitHub Pages 与本地双击打开；但初版表格采用全边框，不满足说明书「三线表」要求，且 AI 协作过程记录与运行截图不足。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">多轮迭代优化：收到评分标准后，第二轮将 CSS 表格改为三线表、新增考核标准自查视图、补全真实协作记录与提示词清单，并用无头浏览器生成 300dpi 运行截图。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">人工判断与修改：用户明确限定「按照文档信息」「GitHub 可打开」「必须动态」三条边界；由用户决定是否接受纯浏览器本地检索替代真实大模型 API，以及哪些【待填】项需据实补充。</p>
+<h3>② 技术选型与架构设计</h3>
+<p style="text-indent:2em;margin:0 0 6pt;">自然语言需求与提示词：依据报告第 4 章分层架构与 GitHub Pages 只能托管静态资源的前提，设计无需后端即可运行的动态交互原型，并说明与报告所述 FastAPI + SQLite + 向量库方案的对应关系。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">需求描述与设计约束：在不引入后端、API Key 与付费服务的前提下，让网站在 GitHub Pages 中具备真实的动态能力，并忠实对应报告 4.1 的四层架构。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">AI 输出要点：生成表现层（8 个视图）、应用层（本地检索编排、分块、计划生成、状态持久化）、数据层（报告文本块 + localStorage）、模型层（本地 TF-IDF 检索模拟，附真实大模型接入说明）的分层实现。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">评估与筛选：方案满足「动态网站」与「可在 GitHub 打开」，但因无真实 LLM 接口，只能做抽取式回答；因此在页面显著位置标注「本地检索演示 · 非真实模型 API」，避免将演示效果误述为系统实测。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">多轮迭代优化：补充「模型层」说明与真实 API 接入路径（需后端代理保护密钥），使课程设计的工程边界清晰。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">人工判断与修改：确认不将演示检索得分冒充真实模型准确率；判断 GitHub Pages 静态托管与报告拟采用的前后端分离架构属于「展示原型」与「目标系统」两层，需在报告中分别说明。</p>
+<h3>③ 代码生成与分块实现</h3>
+<p style="text-indent:2em;margin:0 0 6pt;">自然语言需求与提示词：把报告全文拆分为带章节来源元数据的文本块，实现中文二元组分词、TF-IDF 余弦相似度检索、相似度阈值拒答与编号引用，全部使用原生 HTML/CSS/JavaScript。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">需求描述与设计约束：对应报告 4.4 核心实现过程：按章节与段落边界分块、保存元数据、相似度低于阈值提示资料不足、使用编号标注引用。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">AI 输出要点：生成 data.js（报告结构化原文）、app.js（tokenize / retrieval / generateAnswer / chunkText / 各视图渲染）、styles.css（响应式与明暗主题），共 30 个默认文本块与 0.135 拒答阈值。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">评估与筛选：通过 node --check 语法检查；对 6 个报告相关问题与 1 个课程外问题做检索验证，确认有据回答与拒答行为符合预期。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">多轮迭代优化：首轮测试中课程外问题「明天北京天气怎么样？」得分 0.072，低于阈值 0.135，触发拒答；6 个报告内问题得分 0.199–0.343，均返回 3 条引用，无需调整阈值。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">人工判断与修改：人工核对引用来源与报告原文一致性；确认回答为「本地抽取式整理」而非模型生成，不夸大系统能力；保留【待填】项不编造。</p>
+<h3>④ 提示词设计与迭代</h3>
+<p style="text-indent:2em;margin:0 0 6pt;">自然语言需求与提示词：核心提示词按报告 4.4 设计为：「你是课程学习助手。请仅依据给定资料回答问题；资料不足时明确说明；回答包含结论、解释和引用编号，不得编造来源。」并把该约束落实到前端检索逻辑。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">需求描述与设计约束：将报告中的提示词约束转化为可执行、可验证的行为：资料不足拒答、回答带编号引用、不编造来源。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">AI 输出要点：在 generateAnswer 中实现阈值判断（&lt;0.135 返回拒答文案）、引用列表（来源章节 + 相似度）、引用角标点击定位；在页面展示 5 步 RAG 流程状态。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">评估与筛选：实际验证 7 个问题：6 个返回 3 条引用，1 个课程外问题正确拒答；受限于无真实大模型，提示词本身未在 LLM 上执行，仅以其约束规则驱动本地演示。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">多轮迭代优化：补充「提示词迭代对照」面板：从报告第 5 章描述的「直接回答课程问题」演进到「角色 + 依据 + 引用 + 拒答」四重约束，明确标注为报告示例方向而非已完成的 LLM 实验。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">人工判断与修改：判断不能把前端抽取式演示写成「提示词在 DeepSeek 上的实测效果」；要求报告正文保留提示词版本差异与人工核验环节的说明。</p>
+<h3>⑤ 多轮迭代与测试调试</h3>
+<p style="text-indent:2em;margin:0 0 6pt;">自然语言需求与提示词：验证 8 个视图渲染无异常、6 个报告相关问题返回引用、课程外问题触发拒答；随后按评分标准补齐三线表、300dpi 截图、AI 协作记录与考核自查。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">需求描述与设计约束：评分标准第 4 项要求测试用例、运行界面截图与定量/定性评估；第 6 项要求三线表与 300dpi 图片。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">AI 输出要点：第一轮：DOM 桩测试 8 个视图全部正常渲染；RAG 测试 6 题命中 3 条引用、1 题拒答。第二轮：CSS 表格改为三线表，新增考核自查视图与真实截图展示。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">评估与筛选：自动化结果可复现，但仅是「功能与检索演示验证」，不等同于真实用户测试、真实模型响应时间与准确率；表2 T01–T08 中的注册登录、PDF 上传、权限隔离等需后端功能仍标注「待测/需后端实测」。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">多轮迭代优化：新增「自动化验证结果」表与「T01–T08 演示覆盖范围」对照，明确区分已验证项与待实测项；用 Edge 无头浏览器按 3 倍缩放截取真实运行界面（≥300dpi）。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">人工判断与修改：人工确认每项测试结论的口径与证据来源，禁止在报告中预设准确率、响应时间或用户满意度；要求正式提交前由本人完成真实环境实测。</p>
+<h3>⑥ 规范核对与人工整合</h3>
+<p style="text-indent:2em;margin:0 0 6pt;">自然语言需求与提示词：对照《人工智能导论》考核任务说明书及评分标准（7 维度 100 分、正文≥4000字、三线表、300dpi 图片、≥10 篇文献、AI 使用声明与提示词记录、GitHub 仓库 README），生成符合要求的完整交付物。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">需求描述与设计约束：按评分标准逐项达标，并满足「如实明确标注所用 AI 工具名称、具体用途及辅助范围，附关键提示词与对话记录」的学术诚信要求。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">AI 输出要点：生成考核达标版网站、GitHub 仓库 README 与 PROMPTS.md、以「2026741206_何少武_基于大语言模型的校园学习助手设计与实现.docx」命名的完整报告（含三线表、300dpi 截图、AI 使用声明与提示词附录）。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">评估与筛选：核对正文≥4000字、表格三线表、图片分辨率、10 篇参考文献与 AI 声明；但《〈人工智能导论〉课程设计模板》原件未提供，字体字号与页边距按学术常规排版，最终仍需按学校模板复核。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">多轮迭代优化：将「选题分析、过程记录、测试结论与总结反思须由学生独立完成」写入报告与待填清单，凡属学生本人前期构思与后续实测的部分均保留人工确认位置。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">人工判断与修改：由学生本人核验并据实补充：报告初稿中更早使用的其他 AI 工具名称与版本、真实测试环境数据、课程设计模板格式、仓库公开链接；对 AI 生成内容承担最终审查与学术责任。</p>
+<h2>5.3  提示词设计与迭代对照</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">提示词迭代遵循报告第 5 章提出的方向：从“直接回答课程问题”逐步增加“资料不足时拒答”“标注引用来源”“区分确定结论与推测”等约束。下表给出关键提示词版本对照；需要说明的是，该对照源自报告原文约束，本轮将其落实为前端检索与引用规则，未在真实大模型上开展 A/B 对比实验。</p>
+<p style="text-align:center;font-size:10.5pt;font-weight:bold;margin:10pt 0 4pt;">表2  关键提示词修改前后对照</p>
+<table class="three-line" style="border-top:1.5pt solid #000;border-bottom:1.5pt solid #000;border-collapse:collapse;width:100%%;font-size:10pt;">
+<thead><tr><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">版本</th><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">提示词内容</th><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">新增约束与人工核验</th></tr></thead><tbody><tr><td style="padding:5pt 6pt;vertical-align:top;">迭代前（示例方向）</td><td style="padding:5pt 6pt;vertical-align:top;">直接回答课程问题。</td><td style="padding:5pt 6pt;vertical-align:top;">无依据限定与引用要求，易产生无来源回答</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">迭代后（报告 4.4 核心提示词）</td><td style="padding:5pt 6pt;vertical-align:top;">你是课程学习助手。请仅依据给定资料回答问题；资料不足时明确说明；回答包含结论、解释和引用编号，不得编造来源。</td><td style="padding:5pt 6pt;vertical-align:top;">增加角色设定、依据限定、拒答条件、编号引用、禁止编造五项约束；前端以 0.135 阈值与来源列表落地并人工核对引用</td></tr></tbody></table>
+<h2>5.4  AI 输出评估与人工修改原则</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">人工判断贯穿开发全过程：需求分析阶段重点删减超出课程周期的小众功能；代码生成阶段重点检查输入校验、权限控制和异常处理；测试阶段重点核对回答是否真正引用课程资料，而不只是语言通顺。提示词迭代应保留版本差异，例如从“直接回答课程问题”逐步增加“资料不足时拒答”“标注引用来源”“区分确定结论与推测”等约束。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">最终报告应附上至少一次提示词修改前后的对照，以及 AI 输出被采纳、修正或拒绝的具体理由，以体现开发者对技术方案的主导责任。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">本轮人工修改的具体实例包括：① 将初版全边框表格改为符合考核规范的三线表；② 在页面显著位置增加“本地检索演示 · 非真实模型 API”标识，防止将抽取式演示误述为大模型效果；③ 拒绝把自动化检索得分写成真实准确率或响应时间；④ 将表1示例框架与真实协作记录分列呈现，避免把示例表述为已发生的实验事实。</p>
+<p style="text-align:center;text-indent:0;margin:10pt 0 3pt;"><img src="C:/Users/ASUS/WorkBuddy/2026-12-29-18-03-37/campus-learning-assistant/screenshots/04-ai-process.png" alt="图4  AI 辅助开发过程记录与提示词迭代对照（300dpi，六阶段协作详录与提示词清单）" width="470"></p><p style="text-align:center;text-indent:0;font-size:10.5pt;color:#444;margin:0 0 10pt;">图4  AI 辅助开发过程记录与提示词迭代对照（300dpi，六阶段协作详录与提示词清单）</p>
+<p style="text-indent:2em;margin:0 0 6pt;">原报告初稿中的示例框架保留如下，正式提交时应替换为本人其他真实 AI 工具使用记录。</p>
+<p style="text-align:center;font-size:10.5pt;font-weight:bold;margin:10pt 0 4pt;">表1  AI辅助开发过程记录（示例框架）</p>
+<table class="three-line" style="border-top:1.5pt solid #000;border-bottom:1.5pt solid #000;border-collapse:collapse;width:100%%;font-size:10pt;">
+<thead><tr><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">阶段</th><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">任务描述</th><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">关键提示词（摘要）</th><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">AI输出要点</th><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">人工判断与修改</th></tr></thead><tbody><tr><td style="padding:5pt 6pt;vertical-align:top;">需求分析</td><td style="padding:5pt 6pt;vertical-align:top;">梳理校园学习助手功能</td><td style="padding:5pt 6pt;vertical-align:top;">请面向大学生列出课程资料问答的核心功能与边界</td><td style="padding:5pt 6pt;vertical-align:top;">给出资料管理、问答、计划等功能清单</td><td style="padding:5pt 6pt;vertical-align:top;">删减非核心功能，明确权限与拒答要求</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">技术设计</td><td style="padding:5pt 6pt;vertical-align:top;">比较 RAG 与直接微调</td><td style="padding:5pt 6pt;vertical-align:top;">请结合课程资料更新频繁和引用溯源需求比较两种方案</td><td style="padding:5pt 6pt;vertical-align:top;">给出两种方案的适用条件与成本</td><td style="padding:5pt 6pt;vertical-align:top;">选择 RAG，补充资料不足时的拒答机制</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">代码生成</td><td style="padding:5pt 6pt;vertical-align:top;">生成文件上传接口</td><td style="padding:5pt 6pt;vertical-align:top;">请用 Python 生成带类型和大小校验的上传接口</td><td style="padding:5pt 6pt;vertical-align:top;">输出接口骨架与示例代码</td><td style="padding:5pt 6pt;vertical-align:top;">补充异常处理、权限检查和文件重名策略</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">提示词迭代</td><td style="padding:5pt 6pt;vertical-align:top;">降低无依据回答</td><td style="padding:5pt 6pt;vertical-align:top;">请优化提示词，使回答必须引用资料且资料不足时拒答</td><td style="padding:5pt 6pt;vertical-align:top;">增加角色、引用格式和约束条件</td><td style="padding:5pt 6pt;vertical-align:top;">用固定问题测试，保留人工核验环节</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">测试调试</td><td style="padding:5pt 6pt;vertical-align:top;">设计核心功能用例</td><td style="padding:5pt 6pt;vertical-align:top;">请覆盖上传、索引、问答、引用和空结果设计测试用例</td><td style="padding:5pt 6pt;vertical-align:top;">生成用例表与断言示例</td><td style="padding:5pt 6pt;vertical-align:top;">增加课程外问题和低质量文档等边界场景</td></tr></tbody></table>
+<h1>6  功能测试与效果评估</h1>
+<h2>6.1  测试设计</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">测试采用功能测试、检索质量测试和用户体验测试相结合的方式。功能测试覆盖注册登录、文件上传、知识库索引、多轮问答、引用展示、空结果提示和学习计划导出；检索质量测试设置课程内问题、跨章节问题和课程外问题，检查回答是否有据可依；用户体验测试邀请少量同学完成指定任务，记录完成时间、操作障碍和主观满意度。测试数据应来自真实课程资料，并注意去除个人信息。</p>
+<h2>6.2  测试用例与演示覆盖范围</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">依据表 2 的 T01–T08 用例，结合本轮可运行的前端演示原型，逐项说明已验证内容与仍需后端实测的内容，避免以演示结果冒充完整系统实测。</p>
+<p style="text-align:center;font-size:10.5pt;font-weight:bold;margin:10pt 0 4pt;">表3  核心功能测试用例（T01–T08）与演示覆盖对照</p>
+<table class="three-line" style="border-top:1.5pt solid #000;border-bottom:1.5pt solid #000;border-collapse:collapse;width:100%%;font-size:10pt;">
+<thead><tr><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">编号</th><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">测试项目</th><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">操作与输入</th><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">预期结果</th><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">演示覆盖与结论口径</th></tr></thead><tbody><tr><td style="padding:5pt 6pt;vertical-align:top;">T01</td><td style="padding:5pt 6pt;vertical-align:top;">用户登录</td><td style="padding:5pt 6pt;vertical-align:top;">输入正确账号密码</td><td style="padding:5pt 6pt;vertical-align:top;">登录成功并进入个人知识库</td><td style="padding:5pt 6pt;vertical-align:top;">待后端实测：需后端账号体系，演示原型不涉及</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">T02</td><td style="padding:5pt 6pt;vertical-align:top;">资料上传</td><td style="padding:5pt 6pt;vertical-align:top;">上传符合要求的课程 PDF</td><td style="padding:5pt 6pt;vertical-align:top;">显示解析与索引进度</td><td style="padding:5pt 6pt;vertical-align:top;">部分已演示：演示支持 .txt/.md 导入与异步分块进度；PDF 解析需后端</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">T03</td><td style="padding:5pt 6pt;vertical-align:top;">课程内问答</td><td style="padding:5pt 6pt;vertical-align:top;">询问课件中的概念定义</td><td style="padding:5pt 6pt;vertical-align:top;">回答切题并显示正确引用</td><td style="padding:5pt 6pt;vertical-align:top;">已自动验证：6 个报告内问题均返回 3 条编号引用</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">T04</td><td style="padding:5pt 6pt;vertical-align:top;">多轮追问</td><td style="padding:5pt 6pt;vertical-align:top;">基于上一回答继续追问</td><td style="padding:5pt 6pt;vertical-align:top;">保持上下文并更新引用</td><td style="padding:5pt 6pt;vertical-align:top;">已实现·待人工实测：实现上下文改写（指代问句合并上一轮问题）</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">T05</td><td style="padding:5pt 6pt;vertical-align:top;">资料不足</td><td style="padding:5pt 6pt;vertical-align:top;">询问知识库外的问题</td><td style="padding:5pt 6pt;vertical-align:top;">明确说明资料不足，不编造答案</td><td style="padding:5pt 6pt;vertical-align:top;">已自动验证：课程外问题得分 0.072 &lt; 0.135，正确拒答</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">T06</td><td style="padding:5pt 6pt;vertical-align:top;">学习计划</td><td style="padding:5pt 6pt;vertical-align:top;">设置目标、期限和每日时长</td><td style="padding:5pt 6pt;vertical-align:top;">生成结构清晰且可执行的任务</td><td style="padding:5pt 6pt;vertical-align:top;">已实现·待人工实测：按目标/期限/时长/薄弱点生成每日任务并导出</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">T07</td><td style="padding:5pt 6pt;vertical-align:top;">异常处理</td><td style="padding:5pt 6pt;vertical-align:top;">上传超大或错误类型文件</td><td style="padding:5pt 6pt;vertical-align:top;">拒绝上传并给出明确提示</td><td style="padding:5pt 6pt;vertical-align:top;">部分已演示：文件类型/大小校验与拒绝提示已实现；PDF 超限需后端</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">T08</td><td style="padding:5pt 6pt;vertical-align:top;">历史记录</td><td style="padding:5pt 6pt;vertical-align:top;">查看并导出历史对话</td><td style="padding:5pt 6pt;vertical-align:top;">记录完整，引用信息不丢失</td><td style="padding:5pt 6pt;vertical-align:top;">已实现·待人工实测：localStorage 保存对话与引用并导出 Markdown</td></tr></tbody></table>
+<h2>6.3  自动化验证结果</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">验证环境：Windows / Node.js 22.23.4 + Microsoft Edge 无头浏览器（本地静态服务）；验证日期：2026-12-29。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">语法与视图检查结果：node --check data.js / rubric-data.js / app.js → 全部通过；DOM 桩测试 8 个视图（首页、交互演示、报告全文、系统设计、测试看板、AI协作、参考文献、资料与声明）→ 全部正常渲染。知识库默认文本块 30 个，拒答阈值 0.135。</p>
+<p style="text-align:center;font-size:10.5pt;font-weight:bold;margin:10pt 0 4pt;">表4  RAG 检索与拒答自动化验证结果（7 题）</p>
+<table class="three-line" style="border-top:1.5pt solid #000;border-bottom:1.5pt solid #000;border-collapse:collapse;width:100%%;font-size:10pt;">
+<thead><tr><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">测试问题</th><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">最高相似度</th><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">引用条数</th><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">验证结果</th></tr></thead><tbody><tr><td style="padding:5pt 6pt;vertical-align:top;">RAG 的基本流程是什么？</td><td style="padding:5pt 6pt;vertical-align:top;">0.343</td><td style="padding:5pt 6pt;vertical-align:top;">3</td><td style="padding:5pt 6pt;vertical-align:top;">有据回答</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">系统有哪些核心功能？</td><td style="padding:5pt 6pt;vertical-align:top;">0.273</td><td style="padding:5pt 6pt;vertical-align:top;">3</td><td style="padding:5pt 6pt;vertical-align:top;">有据回答</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">资料不足时系统如何处理？</td><td style="padding:5pt 6pt;vertical-align:top;">0.291</td><td style="padding:5pt 6pt;vertical-align:top;">3</td><td style="padding:5pt 6pt;vertical-align:top;">有据回答</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">总体架构分为哪几层？</td><td style="padding:5pt 6pt;vertical-align:top;">0.199</td><td style="padding:5pt 6pt;vertical-align:top;">3</td><td style="padding:5pt 6pt;vertical-align:top;">有据回答</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">测试用例 T05 验证什么？</td><td style="padding:5pt 6pt;vertical-align:top;">0.225</td><td style="padding:5pt 6pt;vertical-align:top;">3</td><td style="padding:5pt 6pt;vertical-align:top;">有据回答</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">提示词工程如何约束模型？</td><td style="padding:5pt 6pt;vertical-align:top;">0.291</td><td style="padding:5pt 6pt;vertical-align:top;">3</td><td style="padding:5pt 6pt;vertical-align:top;">有据回答</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">明天北京天气怎么样？</td><td style="padding:5pt 6pt;vertical-align:top;">0.072</td><td style="padding:5pt 6pt;vertical-align:top;">0</td><td style="padding:5pt 6pt;vertical-align:top;">触发拒答（&lt;0.135）</td></tr></tbody></table>
+<p style="text-indent:2em;margin:0 0 6pt;">以上为浏览器本地检索演示的自动化验证结果，非真实大模型准确率或响应时间；真实用户功能测试与体验测试仍待实测。</p>
+<h2>6.4  运行界面与输出效果</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">网站运行界面与输出效果如图 1–图 4 所示，均由本地无头浏览器按 3.2 倍缩放截取，分辨率为 4096×2880，元数据标记 300dpi，满足考核说明书对图片清晰度的要求。图 2 展示了课程内问题“RAG 的基本流程是什么？”的回答：系统返回 0.343 的最高相似度，标注 [1][2][3] 三条编号引用并列出来源章节与相似度，右侧 RAG 流程可视化同步显示五步执行状态。</p>
+<p style="text-align:center;text-indent:0;margin:10pt 0 3pt;"><img src="C:/Users/ASUS/WorkBuddy/2026-12-29-18-03-37/campus-learning-assistant/screenshots/03-testing.png" alt="图3  功能测试看板与自动化验证结果（300dpi，T01–T08 看板与自动化验证结果）" width="470"></p><p style="text-align:center;text-indent:0;font-size:10.5pt;color:#444;margin:0 0 10pt;">图3  功能测试看板与自动化验证结果（300dpi，T01–T08 看板与自动化验证结果）</p>
+<h2>6.5  评价指标、优势与局限</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">测试采用功能测试、检索质量测试和用户体验测试相结合的方式。定量指标可包括有效回答率、引用正确率、检索命中率、平均响应时间、任务完成率和用户满意度；定性指标包括回答是否切题、引用是否充分、拒答是否合理以及界面提示是否清晰。由于本稿尚未完成系统实测，不预设准确率或响应时间。正式测试时应记录样本量、测试环境、模型版本和失败案例，避免仅展示成功样例。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">预期系统能够完成课程资料问答的基本闭环，但回答质量可能受到文档扫描质量、分块粒度和检索阈值影响。对于引用编号与原文不对应、模型忽略拒答约束等问题，应作为典型案例分析，而不是只统计总体成功率。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">定量指标可包括有效回答率、引用正确率、检索命中率、平均响应时间、任务完成率和用户满意度；定性指标包括回答是否切题、引用是否充分、拒答是否合理以及界面提示是否清晰。本轮已获得的量化证据仅限于表 4 的检索得分、引用条数与拒答行为，不预设准确率、响应时间或满意度。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">优势：① 无需后端即可在 GitHub Pages 稳定运行，动态交互完整、部署门槛低；② 回答严格限定在知识库文本块内并标注编号引用，课程外问题能够按约束拒答，体现“可信问答”的设计目标；③ 学习计划、知识库导入、历史导出与测试看板形成完整演示闭环。局限：① 本地 TF-IDF 检索对同义改写、跨章节推理能力有限，不等同于真实大模型与向量检索效果；② 用户认证、PDF/OCR 解析、权限隔离与异步队列尚未在后端实现；③ 尚未开展真实用户任务测试，用户体验与响应时间待实测。</p>
+<h1>7  问题、挑战与优化</h1>
+<h2>7.1  数据层面</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">课程资料可能存在格式不统一、扫描件识别错误、章节标题缺失和内容重复等问题，直接影响文本分块与检索效果。隐私方面，学生上传的学习资料可能包含姓名、成绩或未公开试题，需要访问控制、加密存储和删除机制。优化方向包括：增加文档质量检测，对低质量扫描件给出提示；按章节结构分块并保留元数据；建立资料更新与失效机制；对敏感信息进行脱敏处理。</p>
+<h2>7.2  模型与工具层面</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">大语言模型可能产生幻觉，或在检索内容不完整时给出过度确定的回答；不同模型对提示词约束的遵循程度也存在差异。优化方向包括：引入重排序提高检索相关性；要求回答逐条对应引用；对低置信度问题触发拒答或人工求助；建立固定评测集，对提示词和模型升级进行回归测试。同时应控制模型调用成本，避免无必要地多次请求。</p>
+<h2>7.3  工程实现层面</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">原型开发可能遇到文件解析依赖复杂、异步任务状态不同步、接口超时和前后端字段不一致等问题。长文档上传与大批量问答还会带来响应延迟。优化方向包括：统一接口错误码与日志规范；为文件处理添加任务队列和进度展示；对模型调用设置超时、重试和降级策略；使用缓存复用常见问题的检索结果；完善自动化测试与持续集成流程。</p>
+<h2>7.4  应用与教学层面</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">学习助手提供的答案可能不符合具体课程的教学进度，过度依赖 AI 也可能削弱学生独立思考能力。推广使用还需要考虑教师审核、数字鸿沟和使用规范。优化方向包括：由教师维护课程知识库和推荐问题；在回答中提供延伸阅读与思考题；提示学生对重要内容进行原文核验；通过学习过程记录帮助其发现薄弱点，而不是直接代做作业。</p>
+<h2>7.5  本轮工程实践暴露的具体问题与改进</h2>
+<p style="text-indent:2em;margin:0 0 6pt;">第一，GitHub Pages 静态托管与报告目标架构之间存在落差：无后端意味着无法安全保存大模型 API 密钥，也无法实现账号权限与 PDF 解析。改进思路是将网站定位为可公开演示的前端原型，真实部署时通过 FastAPI 后端代理模型调用、隔离用户数据，并使用任务队列处理长文档。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">第二，浏览器端中文检索缺少语义向量与重排序，检索得分受字面重合影响较大（例如“总体架构分为哪几层？”得分 0.199，低于“RAG 的基本流程是什么？”的 0.343）。改进思路是接入文本向量模型与重排序模块，并保留固定评测集对分块粒度、阈值与提示词进行回归测试。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">第三，界面演示效果与真实系统效果容易被混淆。改进思路是在所有输出位置明确标注证据口径，将自动化验证、功能演示与真实用户实测分列记录，并在正式提交前补齐表 2 的实测数据与失败案例分析。</p>
+<h1>8  总结与展望</h1>
+<p style="text-indent:2em;margin:0 0 6pt;">本课题围绕校园学习场景，完成了基于大语言模型的学习助手需求分析、架构设计、核心流程规划和测试方案设计。通过检索增强生成、提示词工程和引用溯源，系统尝试在模型能力与课程资料可信度之间建立平衡。课程设计实践使本人进一步理解了自然语言处理系统的数据依赖性、模型输出的不确定性以及工程化部署的必要性。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">人机协同开发的关键在于明确分工：AI 能够加速方案探索和代码实现，但需求取舍、事实核验、安全审查和效果评估必须由开发者负责。当前系统仍属于原型，尚需完成真实部署、测试数据采集和用户反馈分析。后续将优化文档解析与检索重排序，增加学习计划执行跟踪和知识点掌握情况分析，并探索在教师审核机制下开展小范围教学试用。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">对照《人工智能导论》考核任务说明书及评分标准，本设计在选题场景、AI 辅助开发全过程记录、可运行动态网站、测试验证、四维问题优化、10 篇参考文献与 AI 使用声明等方面形成了完整证据链；同时如实标出《〈人工智能导论〉课程设计模板》套版、真实后端实现与用户实测等待完成事项，后续将按教师要求与本人实测数据持续完善。</p>
+<h1>参考文献（References）</h1>
+<p style="margin:0 0 4pt;font-size:10.5pt;">[1] Brown T B, Mann B, Ryder N, et al. Language models are few-shot learners[C]//Advances in Neural Information Processing Systems. 2020, 33: 1877-1901.</p>
+<p style="margin:0 0 4pt;font-size:10.5pt;">[2] Lewis P, Perez E, Piktus A, et al. Retrieval-augmented generation for knowledge-intensive NLP tasks[C]//Advances in Neural Information Processing Systems. 2020, 33: 9459-9474.</p>
+<p style="margin:0 0 4pt;font-size:10.5pt;">[3] Vaswani A, Shazeer N, Parmar N, et al. Attention is all you need[C]//Advances in Neural Information Processing Systems. 2017, 30: 5998-6008.</p>
+<p style="margin:0 0 4pt;font-size:10.5pt;">[4] Devlin J, Chang M W, Lee K, et al. BERT: Pre-training of deep bidirectional transformers for language understanding[C]//Proceedings of NAACL-HLT. 2019: 4171-4186.</p>
+<p style="margin:0 0 4pt;font-size:10.5pt;">[5] Wei J, Wang X, Schuurmans D, et al. Chain-of-thought prompting elicits reasoning in large language models[C]//Advances in Neural Information Processing Systems. 2022, 35: 24824-24837.</p>
+<p style="margin:0 0 4pt;font-size:10.5pt;">[6] Ouyang L, Wu J, Jiang X, et al. Training language models to follow instructions with human feedback[C]//Advances in Neural Information Processing Systems. 2022, 35: 27730-27744.</p>
+<p style="margin:0 0 4pt;font-size:10.5pt;">[7] Kasneci E, Sessler K, Küchemann S, et al. ChatGPT for good? On opportunities and challenges of large language models for education[J]. Learning and Individual Differences, 2023, 103: 102274.</p>
+<p style="margin:0 0 4pt;font-size:10.5pt;">[8] Van Lehn K. The relative effectiveness of human tutoring, intelligent tutoring systems, and other tutoring systems[J]. Educational Psychologist, 2011, 46(4): 197-221.</p>
+<p style="margin:0 0 4pt;font-size:10.5pt;">[9] Bengio Y, Lecun Y, Hinton G. Deep learning[J]. Nature, 2015, 521: 436-444.</p>
+<p style="margin:0 0 4pt;font-size:10.5pt;">[10] Bommasani R, Hudson P A, Adeli E, et al. On the opportunities and risks of foundation models[EB/OL]. arXiv:2108.07258, 2021.</p>
+<h1>AI工具使用声明</h1>
+<p style="text-indent:2em;margin:0 0 6pt;">依据《人工智能导论》考核任务说明书“学术诚信与 AI 使用规范”，明确标注本轮 AI 工具使用情况如下：</p>
+<p style="text-align:center;font-size:10.5pt;font-weight:bold;margin:10pt 0 4pt;">表5  AI工具使用声明明细</p>
+<table class="three-line" style="border-top:1.5pt solid #000;border-bottom:1.5pt solid #000;border-collapse:collapse;width:100%%;font-size:10pt;">
+<thead><tr><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">项目</th><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">如实记录</th></tr></thead><tbody><tr><td style="padding:5pt 6pt;vertical-align:top;">工具名称</td><td style="padding:5pt 6pt;vertical-align:top;">WorkBuddy（内置对话式 AI 助手）</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">使用日期</td><td style="padding:5pt 6pt;vertical-align:top;">2026 年 12 月 29 日</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">具体用途与辅助范围</td><td style="padding:5pt 6pt;vertical-align:top;">报告文本结构化；动态网站 HTML/CSS/JavaScript 源码与 GitHub Pages 配置生成；三线表与 300dpi 运行截图制作；自动化验证方案设计；README.md、PROMPTS.md 与课程设计报告排版整理</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">关键提示词与对话记录</td><td style="padding:5pt 6pt;vertical-align:top;">见附录 A 及 GitHub 仓库 PROMPTS.md、网站「AI 协作」页</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">人工独立完成与负责部分</td><td style="padding:5pt 6pt;vertical-align:top;">选题与功能取舍、需求边界确认、引用与事实核验、测试口径与结论确认、待填项补充、最终审查与学术责任</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">其他工具说明</td><td style="padding:5pt 6pt;vertical-align:top;">报告初稿阶段如另使用 DeepSeek / 通义千问 / 豆包 / ChatGPT / Copilot 等，须由本人据实补充名称、版本/访问日期、用途与人工修改情况；不得写入未实际使用的工具</td></tr></tbody></table>
+<p style="text-indent:2em;margin:0 0 6pt;">本报告在需求梳理、技术方案比较、提示词设计、代码框架生成和文字润色环节使用了 AI 工具辅助。系统选题、功能取舍、引用核验、测试结果分析与总结由本人独立完成。正式提交时，请据实补充所用 AI 工具名称、版本或访问日期、具体用途及人工修改情况；不得将未实际使用的工具写入声明。</p>
+<p style="text-indent:2em;margin:0 0 6pt;">关键提示词与 AI 输出记录见第5章及附录。AI 生成内容均需经过人工审查，涉及事实、引用和测试结果的部分以原始资料与实测记录为准。</p>
+<h1>附录A  关键提示词清单与对话记录节选</h1>
+<p style="text-indent:2em;margin:0 0 6pt;">下列提示词为本轮真实使用的关键输入，完整清单同步保存于 GitHub 仓库 PROMPTS.md；对话截图请由本人在正式提交时补充（≥300dpi）。</p>
+<p style="text-align:center;font-size:10.5pt;font-weight:bold;margin:10pt 0 4pt;">表6  关键提示词清单</p>
+<table class="three-line" style="border-top:1.5pt solid #000;border-bottom:1.5pt solid #000;border-collapse:collapse;width:100%%;font-size:10pt;">
+<thead><tr><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">编号</th><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">日期 / 工具</th><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">类型与用途</th><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">提示词原文（节选）</th><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">人工处理</th></tr></thead><tbody><tr><td style="padding:5pt 6pt;vertical-align:top;">P1</td><td style="padding:5pt 6pt;vertical-align:top;">2026-12-29 / WorkBuddy</td><td style="padding:5pt 6pt;vertical-align:top;">用户需求（原始表述）：确定信息来源、部署平台与动态性三项核心约束</td><td style="padding:5pt 6pt;vertical-align:top;">帮我按照《何少武(3).docx》上的信息生成一个网站，且可以在 GitHub 上打开，而且必须要求为动态网站。</td><td style="padding:5pt 6pt;vertical-align:top;">用户提出；人工确认纯前端动态原型方案</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">P2</td><td style="padding:5pt 6pt;vertical-align:top;">2026-12-29 / WorkBuddy</td><td style="padding:5pt 6pt;vertical-align:top;">用户需求（原始表述）：要求按评分标准（7 维度 100 分）补齐交付物</td><td style="padding:5pt 6pt;vertical-align:top;">生成《人工智能导论》考核任务说明书及评分标准，符合以上文档中的要求。</td><td style="padding:5pt 6pt;vertical-align:top;">用户提出；人工要求不得编造实测数据与 AI 使用记录</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">P3</td><td style="padding:5pt 6pt;vertical-align:top;">2026-12-29 / WorkBuddy</td><td style="padding:5pt 6pt;vertical-align:top;">核心提示词（来自报告 4.4）：约束问答行为的角色、依据、引用与拒答规则</td><td style="padding:5pt 6pt;vertical-align:top;">你是课程学习助手。请仅依据给定资料回答问题；资料不足时明确说明；回答包含结论、解释和引用编号，不得编造来源。</td><td style="padding:5pt 6pt;vertical-align:top;">报告原稿提供；本轮将其转化为前端检索阈值与引用标注逻辑</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">P4</td><td style="padding:5pt 6pt;vertical-align:top;">2026-12-29 / WorkBuddy</td><td style="padding:5pt 6pt;vertical-align:top;">开发约束（由需求分解）：实现可离线、可部署至 GitHub Pages 的 RAG 流程演示</td><td style="padding:5pt 6pt;vertical-align:top;">把报告全文拆分为带章节来源元数据的文本块，实现中文二元组分词、TF-IDF 余弦相似度检索、相似度阈值拒答与编号引用，全部使用原生 HTML/CSS/JavaScript。</td><td style="padding:5pt 6pt;vertical-align:top;">AI 生成实现草案，人工核验引用与原文一致性</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">P5</td><td style="padding:5pt 6pt;vertical-align:top;">2026-12-29 / WorkBuddy</td><td style="padding:5pt 6pt;vertical-align:top;">开发约束（由评分标准分解）：覆盖评分标准中的测试评估、结构规范与 AI 过程记录维度</td><td style="padding:5pt 6pt;vertical-align:top;">验证 8 个视图渲染无异常、6 个报告相关问题返回引用、课程外问题触发拒答；随后按评分标准补齐三线表、300dpi 截图、AI 协作记录与考核自查。</td><td style="padding:5pt 6pt;vertical-align:top;">人工区分「自动化验证」与「真实用户实测」，禁止预设准确率</td></tr></tbody></table>
+<h1>附录B  核心代码、配置与运行说明</h1>
+<p style="text-indent:2em;margin:0 0 6pt;">运行环境：现代浏览器（Chrome / Edge / Firefox / Safari），零外部依赖；本地可用 Python 3 启动静态服务器；部署平台为 GitHub Pages。</p>
+<table style="width:100%%;border-collapse:collapse;"><tr><td style="border:0.5pt solid #bbb;background:#f5f6f8;padding:7pt;font-family:Consolas,monospace;font-size:9pt;">cd campus-learning-assistant<br>python -m http.server 8000<br># 浏览器访问 http://localhost:8000<br># Git 推送后由 .github/workflows/deploy.yml 自动部署到 GitHub Pages</td></tr></table>
+<h3>核心检索与拒答逻辑（app.js 节选）</h3>
+<table style="width:100%%;border-collapse:collapse;"><tr><td style="border:0.5pt solid #bbb;background:#f5f6f8;padding:7pt;font-family:Consolas,monospace;font-size:9pt;">const score = cos * 0.7 + coverage * 0.3;   // 余弦相似度 + 词元覆盖率<br>const hits = retrieval(expanded, 3).sort((a, b) =&gt; b.score - a.score);<br>const THRESHOLD = 0.135;<br>if (!hits[0] || hits[0].score &lt; THRESHOLD) {<br>  // 依据报告 4.4：资料不足时明确说明，不编造来源<br>  return { refused: true, citations: [], content: &quot;资料不足，按约束拒绝编造答案&quot; };<br>}<br>const citations = hits.map((h, i) =&gt; ({ num: i + 1, source: h.chunk.source, score: h.score }));</td></tr></table>
+<h3>文本分块与元数据（app.js 节选）</h3>
+<table style="width:100%%;border-collapse:collapse;"><tr><td style="border:0.5pt solid #bbb;background:#f5f6f8;padding:7pt;font-family:Consolas,monospace;font-size:9pt;">chunks.push({<br>  id: &quot;def-&quot; + chunks.length,<br>  doc: &quot;课程设计报告&quot;,<br>  source: &quot;第&quot; + ch.num + &quot;章 &quot; + ch.title + &quot; · &quot; + sec.id + &quot; &quot; + sec.title,<br>  text: buf.trim()      // 按章节与段落边界切分，单块约 190 字<br>});</td></tr></table>
+<h3>GitHub Pages 自动部署（.github/workflows/deploy.yml）</h3>
+<table style="width:100%%;border-collapse:collapse;"><tr><td style="border:0.5pt solid #bbb;background:#f5f6f8;padding:7pt;font-family:Consolas,monospace;font-size:9pt;">on:<br>  push:<br>    branches: [main]<br>permissions:<br>  contents: read<br>  pages: write<br>  id-token: write<br>jobs:<br>  deploy:<br>    environment: { name: github-pages }<br>    steps:<br>      - uses: actions/checkout@v4<br>      - uses: actions/upload-pages-artifact@v3<br>        with: { path: . }<br>      - uses: actions/deploy-pages@v4</td></tr></table>
+<h1>附录C  系统演示材料与考核标准自查</h1>
+<p style="text-indent:2em;margin:0 0 6pt;">系统演示截图清单（均 ≥300dpi，4096×2880）：</p>
+<p style="text-indent:2em;margin:0 0 6pt;">图1  网站首页与报告基本信息、摘要展示，文件：screenshots/01-home.png</p>
+<p style="text-indent:2em;margin:0 0 6pt;">图2  RAG 多轮问答与编号引用、流程可视化，文件：screenshots/02-rag-qa.png</p>
+<p style="text-indent:2em;margin:0 0 6pt;">图3  功能测试看板与自动化验证结果，文件：screenshots/03-testing.png</p>
+<p style="text-indent:2em;margin:0 0 6pt;">图4  AI 辅助开发过程记录与提示词迭代对照，文件：screenshots/04-ai-process.png</p>
+<p style="text-align:center;font-size:10.5pt;font-weight:bold;margin:10pt 0 4pt;">表7  考核评分标准逐项自查（总计 100 分）</p>
+<table class="three-line" style="border-top:1.5pt solid #000;border-bottom:1.5pt solid #000;border-collapse:collapse;width:100%%;font-size:10pt;">
+<thead><tr><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">评分维度</th><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">分值</th><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">对应证据位置</th><th style="border-bottom:0.75pt solid #000;padding:5pt 6pt;text-align:left;font-weight:bold;">待本人补充</th></tr></thead><tbody><tr><td style="padding:5pt 6pt;vertical-align:top;">选题与应用场景</td><td style="padding:5pt 6pt;vertical-align:top;">15</td><td style="padding:5pt 6pt;vertical-align:top;">首页与第 1、3 章：AI + 校园学习场景，目标用户、典型使用路径与痛点明确</td><td style="padding:5pt 6pt;vertical-align:top;">可补充本人真实调研或课程资料样例</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">AI辅助开发过程记录</td><td style="padding:5pt 6pt;vertical-align:top;">25</td><td style="padding:5pt 6pt;vertical-align:top;">「AI 协作」页与报告第 5 章、附录 A：6 阶段完整记录 + 5 条关键提示词 + 评估筛选 + 多轮迭代 + 人工判断</td><td style="padding:5pt 6pt;vertical-align:top;">如实补充本人此前使用 DeepSeek/通义千问等工具的记录与对话截图（如有）</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">系统设计与功能实现</td><td style="padding:5pt 6pt;vertical-align:top;">20</td><td style="padding:5pt 6pt;vertical-align:top;">「系统设计」页与报告第 4 章、附录 B：四层架构、五模块、选型理由、关键提示词、核心代码、配置与运行方式</td><td style="padding:5pt 6pt;vertical-align:top;">若需完整后端系统，补充 FastAPI/SQLite/向量库真实实现与运行截图</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">功能测试与效果评估</td><td style="padding:5pt 6pt;vertical-align:top;">10</td><td style="padding:5pt 6pt;vertical-align:top;">「测试看板」页与报告第 6 章、附录 C：T01–T08 覆盖对照、7 题自动化验证结果、300dpi 运行截图、优势与局限分析</td><td style="padding:5pt 6pt;vertical-align:top;">真实用户任务测试、响应时间、满意度与失败案例待实测</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">问题挑战与优化</td><td style="padding:5pt 6pt;vertical-align:top;">10</td><td style="padding:5pt 6pt;vertical-align:top;">报告第 7 章：数据、模型工具、工程实现、应用四维度，结合本轮实际遇到的静态托管与检索局限</td><td style="padding:5pt 6pt;vertical-align:top;">结合后续实测补充具体失败案例</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">结构与规范性</td><td style="padding:5pt 6pt;vertical-align:top;">10</td><td style="padding:5pt 6pt;vertical-align:top;">报告正文 ≥4000 字、三线表、≥300dpi 真实截图、中英文摘要与 8 章结构</td><td style="padding:5pt 6pt;vertical-align:top;">《〈人工智能导论〉课程设计模板》未提供，字体字号/页边距请按学校模板最终套版</td></tr><tr><td style="padding:5pt 6pt;vertical-align:top;">文献与AI使用声明</td><td style="padding:5pt 6pt;vertical-align:top;">10</td><td style="padding:5pt 6pt;vertical-align:top;">「参考文献」10 篇 + 文末 AI 工具使用声明（WorkBuddy、用途、辅助范围）+ 附录 A 关键提示词与对话记录</td><td style="padding:5pt 6pt;vertical-align:top;">如实补充其他已用 AI 工具名称、版本/访问日期；按模板统一文献格式</td></tr></tbody></table>
+<p style="text-indent:2em;margin:0 0 6pt;">附录A：关键提示词完整清单（请据实粘贴并标注日期、工具和修改原因）。附录B：核心代码与运行说明（包括环境依赖、启动步骤和配置示例）。附录C：系统演示材料（界面截图、测试记录或演示视频链接）。源代码与 README 可按课程要求上传至个人仓库，并在此处填写真实链接；未完成前保留【待填：仓库链接】，不要填写无效地址。</p>
+</section>
+</body>
+</html>
